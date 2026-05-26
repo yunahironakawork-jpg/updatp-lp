@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #1f3a5f;
+  --color-blue: #2563eb;
+  --color-cyan: #06b6d4;
+  --color-orange: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: #1f2937;
+  background: #ffffff;
+  font-feature-settings: "palt";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* スクロールバー（PC） */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* セクション間のリンクアンカーに余裕を持たせる
+ * モバイルヘッダー(56px)＋余白16、PCヘッダー(80px)＋余白16 */
+section[id] {
+  scroll-margin-top: 72px;
+}
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+/* スマホの固定CTAバー分の余白を本文末に確保 */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 76px;
+  }
+}
+
+@layer utilities {
+  /* 控えめなドットパターン背景 */
+  .bg-dots {
+    background-image: radial-gradient(
+      circle,
+      rgba(37, 99, 235, 0.15) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-dots-light {
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* 中央フェードマスク（装飾を端へぼかす） */
+  .mask-fade-y {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 18%,
+      black 82%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 18%,
+      black 82%,
+      transparent
+    );
+  }
+
+  .mask-radial {
+    mask-image: radial-gradient(circle at center, black 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(
+      circle at center,
+      black 0%,
+      transparent 70%
+    );
+  }
+
+  /* 立体感を出すグラデーション枠線（疑似要素を使うため要 isolate） */
+  .card-elevated {
+    position: relative;
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow:
+      0 2px 4px rgba(31, 58, 95, 0.04),
+      0 10px 30px rgba(31, 58, 95, 0.08);
+  }
+  .card-elevated::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.25),
+      rgba(6, 182, 212, 0.15) 50%,
+      rgba(251, 146, 60, 0.1)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
